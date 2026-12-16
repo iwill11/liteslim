@@ -58,21 +58,22 @@ liteslim/
 
 ## 三、云端编译出 APK（无需本地装 Android Studio）
 
-1. GitHub 新建空仓库 `liteslim`。
-2. 推送本目录全部文件（含隐藏的 `.github`）：
+本地 git 已初始化并完成首次提交（`41b08e6`），工作区干净，模型已入库。你只需建仓库并推送：
+
+1. 在 GitHub 新建一个**空仓库**（不要勾选 README / .gitignore / license，保持完全空），名字如 `liteslim`。
+2. 在工程目录执行（把 `<你的用户名>` 换成你的 GitHub 用户名）：
    ```bash
    cd liteslim
-   git init
-   git add .
-   git commit -m "liteslim: room + record screen"
    git remote add origin https://github.com/<你的用户名>/liteslim.git
-   git branch -M main
    git push -u origin main
    ```
-3. 仓库 → **Actions**，等 `build-debug-apk` 跑完，在 Artifacts 下载 `liteslim-debug-apk`，解压得 `app-debug.apk`。
-4. 传到荣耀 500 Pro 安装（首次需允许「安装未知来源应用」）。Debug 包用通用调试签名，可正常安装但不能上架。
+   > 若提示登录，用 GitHub 账号的 Personal Access Token 作为密码（需要 `repo` 权限）。
+3. 打开仓库 → **Actions** 标签，等 `build-debug-apk` 这个 workflow 跑完（约 3-6 分钟，全是绿勾）。
+4. 进入该次运行页面，拉到最下方 **Artifacts** → 下载 `liteslim-debug-apk`（zip）→ 解压得 `app-debug.apk`。
+5. 把 `app-debug.apk` 传到荣耀 500 Pro，在手机上点开安装（首次需允许「安装未知来源应用」）。
 
-> 每次改代码后 `git push` 会自动重新构建 APK。
+> 每次改代码后 `git add . && git commit -m "..." && git push` 会自动重新构建 APK。
+> 若 Actions 出现红叉，点进去把报错日志复制给我，我来定位修复。
 
 ## 四、验收清单（装到手机上试）
 
